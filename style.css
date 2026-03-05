@@ -1,0 +1,148 @@
+:root {
+  --bg: #dedede;
+  --panel: #f7f7f6;
+  --white: #fff;
+  --line: #e7e7e5;
+  --text: #2f2f2f;
+  --muted: #8a8a84;
+  --accent: #a54808;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+.phone {
+  width: min(100%, 430px);
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--panel);
+  padding: 0 14px 28px;
+}
+.hero {
+  margin: 0 -14px;
+  height: 260px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.15), rgba(255,255,255,.95)),
+    url('https://picsum.photos/seed/villabed/1000/600') center/cover;
+  position: relative;
+}
+.flags { display: flex; gap: 8px; justify-content: flex-end; padding: 20px 18px 0; }
+.flags button {
+  border: 2px solid #f2d7a7;
+  border-radius: 999px;
+  background: #fff;
+  width: 36px; height: 36px;
+  cursor: pointer;
+}
+.hero-overlay { position: absolute; left: 20px; bottom: 20px; }
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ffe5af;
+  color: #7a520f;
+  font-size: 11px;
+  letter-spacing: .12em;
+  font-weight: 700;
+}
+h1 { margin: 10px 0 8px; font-size: 53px; line-height: .8; font-weight: 400; }
+em { font-family: Georgia, serif; font-style: italic; }
+.hero p { margin: 0; font-size: 14px; color: #5e5e5e; font-weight: 600; }
+
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.quick {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+.quick span { font-size: 25px; margin-bottom: 8px; }
+.quick small { font-size: 11px; letter-spacing: .18em; font-weight: 700; color: #6f6f6a; }
+
+.accordion { display: grid; gap: 10px; }
+.item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  overflow: hidden;
+}
+.summary {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  cursor: pointer;
+  text-align: left;
+}
+.summary:focus-visible { outline: 2px solid #c26f35; outline-offset: -2px; }
+.bubble {
+  width: 40px; height: 40px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  display: grid; place-items: center;
+  color: #80807a;
+  font-size: 16px;
+}
+.title { flex: 1; font-weight: 700; font-size: 31px; transform: scale(.5); transform-origin:left center; margin-right:-60px; }
+.chevron { color: #b4b4b1; transition: transform .2s ease; }
+.item.open .chevron { transform: rotate(180deg); }
+.content { padding: 0 16px 16px 68px; color: #5f5f59; line-height: 1.45; }
+.content p { margin: 0 0 10px; }
+.content ul { margin: 0; padding-left: 18px; }
+.content li { margin-bottom: 6px; }
+.content a { color: #9a4c16; font-weight: 600; text-decoration: none; }
+.content a:hover { text-decoration: underline; }
+
+.host-card {
+  margin-top: 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 34px;
+  padding: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.06);
+}
+.host-top { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.host-top img { width: 68px; height: 68px; border-radius: 18px; }
+.host-label { margin: 0; font-size: 10px; letter-spacing: .2em; color: #9a5b22; font-weight: 800; }
+h2 { margin: 2px 0; font-size: 43px; transform: scale(.5); transform-origin:left center; margin-right:-80px; }
+.host-status { margin: 0; color: #7b7b75; font-size: 13px; }
+.host-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.host-buttons button,
+.host-mini button {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fafaf9;
+  padding: 13px 8px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.host-buttons .solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+.host-buttons .ghost { background: #fff; color: #6a4218; }
+.host-mini { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.host-mini button { font-size: 10px; color: #5c5c57; }
+.review {
+  text-decoration: none;
+  color: #8d5c10;
+  background: #fbe8bb;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  display: block;
+}
+.review small { display: block; font-weight: 600; letter-spacing: normal; }
+
+@media (max-width: 380px) {
+  .title { font-size: 27px; }
+}
